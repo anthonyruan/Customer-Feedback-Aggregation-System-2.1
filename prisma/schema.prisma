@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Severity {
+  CRITICAL
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum Region {
+  US
+  EU
+  APAC
+  LATAM
+}
+
+enum StrategicCategory {
+  WIN_ENTERPRISE_DEALS
+  ENSURE_REGULATORY_DATA_COMPLIANCE
+  IMPROVE_PLATFORM_USABILITY_PERFORMANCE
+}
+
+enum Sentiment {
+  POSITIVE
+  NEUTRAL
+  NEGATIVE
+}
+
+model Feedback {
+  id            String   @id @default(cuid())
+  content       String
+  customerName  String?
+  customerEmail String?
+  product       String?
+  severity      Severity
+  region        Region
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // AI-generated fields
+  aiCategory      StrategicCategory?
+  aiSummary       String?
+  aiSentiment     Sentiment?
+  aiUrgencyScore  Int? // 1-10
+  
+  // Computed field
+  opportunityScore Float? // 1-10
+
+  @@map("feedback")
+}
