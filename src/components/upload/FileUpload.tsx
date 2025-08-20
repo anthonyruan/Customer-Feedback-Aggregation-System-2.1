@@ -78,7 +78,7 @@ export default function FileUpload({ onUploadComplete, onClose }: FileUploadProp
       }
 
       setUploadResult(result)
-      onUploadComplete?.(result)
+      // Don't auto-call onUploadComplete here - let user choose
     } catch (error) {
       console.error('Upload error:', error)
       setUploadResult({
@@ -206,12 +206,23 @@ export default function FileUpload({ onUploadComplete, onClose }: FileUploadProp
               </div>
             )}
             
-            <button
-              onClick={onClose}
-              className="mt-4 bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700"
-            >
-              Close
-            </button>
+            <div className="space-y-2 mt-4">
+              <button
+                onClick={() => {
+                  onUploadComplete?.(uploadResult)
+                  onClose?.()
+                }}
+                className="w-full bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700"
+              >
+                View Results in Dashboard
+              </button>
+              <button
+                onClick={onClose}
+                className="w-full bg-gray-600 text-white px-4 py-2 rounded-md hover:bg-gray-700"
+              >
+                Close
+              </button>
+            </div>
           </div>
         )}
       </div>
