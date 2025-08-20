@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Brain, Loader2, CheckCircle, AlertCircle } from 'lucide-react'
+import { Brain, Loader2, CheckCircle, AlertCircle, Download } from 'lucide-react'
 
 interface BatchAnalysisProps {
   feedbackIds: string[]
@@ -27,6 +27,46 @@ export default function BatchAnalysis({ feedbackIds, onComplete, isOpen, onClose
       setResult(null)
     }
   }, [isOpen])
+
+  const downloadResults = () => {
+    if (!result || result.error) return
+
+    // Create CSV content with analysis results
+    const csvHeaders = [
+      'Feedback ID',
+      'Content',
+      'AI Category', 
+      'AI Summary',
+      'AI Sentiment',
+      'AI Urgency Score',
+      'Opportunity Score',
+      'Confidence'
+    ].join(',')
+
+    const csvRows = result.feedback?.map((feedback: any) => [
+      `"${feedback.id}"`,
+      `"${feedback.content.replace(/"/g, '""')}"`,
+      `"${feedback.aiCategory?.replace(/_/g, ' ') || 'N/A'}"`,
+      `"${feedback.aiSummary?.replace(/"/g, '""') || 'N/A'}"`,
+      `"${feedback.aiSentiment || 'N/A'}"`,
+      feedback.aiUrgencyScore || 'N/A',
+      feedback.opportunityScore || 'N/A',
+      result.analyses?.[result.feedback.indexOf(feedback)]?.confidence || 'N/A'
+    ].join(','))
+
+    const csvContent = [csvHeaders, ...(csvRows || [])].join('\n')
+    
+    // Create and download file
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' })
+    const link = document.createElement('a')
+    const url = URL.createObjectURL(blob)
+    link.setAttribute('href', url)
+    link.setAttribute('download', `feedback-analysis-results-${new Date().toISOString().split('T')[0]}.csv`)
+    link.style.visibility = 'hidden'
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+  }
 
   const startAnalysis = async () => {
     if (feedbackIds.length === 0) {
@@ -168,15 +208,24 @@ export default function BatchAnalysis({ feedbackIds, onComplete, isOpen, onClose
                   {failed > 0 && `, ${failed} failed`}
                 </p>
               </div>
-              <button
-                onClick={() => {
-                  onComplete()
-                  onClose()
-                }}
-                className="w-full bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 transition-colors"
-              >
-                View Results
-              </button>
+              <div className="space-y-2">
+                <button
+                  onClick={downloadResults}
+                  className="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition-colors flex items-center justify-center space-x-2"
+                >
+                  <Download className="h-4 w-4" />
+                  <span>Download Results (CSV)</span>
+                </button>
+                <button
+                  onClick={() => {
+                    onComplete()
+                    onClose()
+                  }}
+                  className="w-full bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 transition-colors"
+                >
+                  View Results
+                </button>
+              </div>
             </div>
           )}
 
