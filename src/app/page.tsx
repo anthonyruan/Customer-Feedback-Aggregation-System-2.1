@@ -7,6 +7,7 @@ import FeedbackCharts from '@/components/charts/FeedbackCharts'
 import FeedbackFilters from '@/components/filters/FeedbackFilters'
 import BatchAnalysis from '@/components/analysis/BatchAnalysis'
 import { ResetButton } from '@/components/settings/ResetButton'
+import { Download } from 'lucide-react'
 
 export default function Dashboard() {
   const [stats, setStats] = useState<DashboardStats | null>(null)
@@ -116,6 +117,68 @@ export default function Dashboard() {
     )
   }
 
+  const downloadCurrentData = () => {
+    if (feedback.length === 0) {
+      alert('No feedback data available to download')
+      return
+    }
+
+    // Filter only analyzed feedback (has AI data)
+    const analyzedFeedback = feedback.filter(f => f.aiCategory && f.aiSummary)
+    
+    if (analyzedFeedback.length === 0) {
+      alert('No analyzed feedback available to download. Please run AI analysis first.')
+      return
+    }
+
+    // Create CSV content
+    const csvHeaders = [
+      'Feedback ID',
+      'Date',
+      'Customer Name',
+      'Customer Email',
+      'Product',
+      'Content',
+      'Severity',
+      'Region',
+      'AI Category',
+      'AI Summary', 
+      'AI Sentiment',
+      'AI Urgency Score',
+      'Opportunity Score'
+    ].join(',')
+
+    const csvRows = analyzedFeedback.map(feedback => [
+      `"${feedback.id}"`,
+      `"${new Date(feedback.createdAt).toLocaleDateString()}"`,
+      `"${feedback.customerName || 'N/A'}"`,
+      `"${feedback.customerEmail || 'N/A'}"`,
+      `"${feedback.product || 'N/A'}"`,
+      `"${feedback.content.replace(/"/g, '""')}"`,
+      `"${feedback.severity}"`,
+      `"${feedback.region}"`,
+      `"${feedback.aiCategory?.replace(/_/g, ' ') || 'N/A'}"`,
+      `"${feedback.aiSummary?.replace(/"/g, '""') || 'N/A'}"`,
+      `"${feedback.aiSentiment || 'N/A'}"`,
+      feedback.aiUrgencyScore || 'N/A',
+      feedback.opportunityScore || 'N/A'
+    ].join(','))
+
+    const csvContent = [csvHeaders, ...csvRows].join('\n')
+    
+    // Create and download file
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' })
+    const link = document.createElement('a')
+    const url = URL.createObjectURL(blob)
+    link.setAttribute('href', url)
+    link.setAttribute('download', `analyzed-feedback-export-${new Date().toISOString().split('T')[0]}.csv`)
+    link.style.visibility = 'hidden'
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    URL.revokeObjectURL(url)
+  }
+
   const handleFiltersChange = (newFilters: FilterType) => {
     setFilters(newFilters)
     setCurrentPage(1)
@@ -171,6 +234,13 @@ export default function Dashboard() {
                 }`}
               >
                 Analyze Selected ({selectedFeedback.length})
+              </button>
+              <button
+                onClick={downloadCurrentData}
+                className="bg-purple-600 text-white px-4 py-2 rounded-md hover:bg-purple-700 transition-colors flex items-center space-x-2"
+              >
+                <Download className="h-4 w-4" />
+                <span>Export Data</span>
               </button>
               <ResetButton onReset={() => fetchData(filters, searchQuery, 1)} />
             </div>
