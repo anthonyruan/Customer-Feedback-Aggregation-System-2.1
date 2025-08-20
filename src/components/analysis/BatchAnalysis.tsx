@@ -117,11 +117,7 @@ export default function BatchAnalysis({ feedbackIds, onComplete, isOpen, onClose
       setCompleted(data.processed || 0)
       setFailed(feedbackIds.length - (data.processed || 0))
       
-      // Wait a moment then call onComplete and close modal
-      setTimeout(() => {
-        onComplete()
-        onClose()
-      }, 2000)
+      // Don't auto-close - let user choose to download or view results
 
     } catch (error) {
       console.error('Analysis error:', error)
@@ -207,6 +203,9 @@ export default function BatchAnalysis({ feedbackIds, onComplete, isOpen, onClose
                   Successfully analyzed {completed} feedback items
                   {failed > 0 && `, ${failed} failed`}
                 </p>
+                <p className="text-sm text-blue-600 mt-2">
+                  💡 You can download the results first, then view them in the dashboard
+                </p>
               </div>
               <div className="space-y-2">
                 <button
@@ -223,7 +222,7 @@ export default function BatchAnalysis({ feedbackIds, onComplete, isOpen, onClose
                   }}
                   className="w-full bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 transition-colors"
                 >
-                  View Results
+                  View Results in Dashboard
                 </button>
               </div>
             </div>
