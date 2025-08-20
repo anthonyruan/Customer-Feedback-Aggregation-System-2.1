@@ -1,0 +1,98 @@
+content,customerName,customerEmail,product,severity,region
+"We need SSO integration for our 5000+ employee organization. This is blocking our enterprise rollout. This is affecting 450 users daily.",John Smith,john.smith@techcorp.com,Enterprise CRM Suite,CRITICAL,US
+"Multi-tenant architecture is essential for our B2B SaaS model. Current single-tenant approach won't scale. We've been waiting for this feature for 8 months.",Sarah Johnson,sarah.johnson@financehub.com,API Gateway,HIGH,EU
+"Dashboard loading time exceeds 5 seconds with large datasets. This issue is costing us $15000 per month.",Michael Chen,michael.chen@retailchain.com,Analytics Dashboard Pro,HIGH,APAC
+"GDPR compliance tools are incomplete - missing automated data deletion workflows. Multiple customers have reported this same problem.",Emma Wilson,emma.wilson@healthsystem.com,Security Compliance Tool,CRITICAL,EU
+"Advanced role-based access control with custom permissions matrix is required for enterprise compliance. This is a blocker for our Q2 rollout.",David Brown,david.brown@mfggiant.com,Enterprise CRM Suite,HIGH,US
+"Mobile app crashes frequently when switching between views. Our team of 25 relies on this functionality.",Lisa Anderson,lisa.anderson@startup.io,Mobile SDK,MEDIUM,US
+"SOC 2 Type II certification documentation needs to be readily available. This is affecting 200 users daily.",Robert Taylor,robert.taylor@digitalagency.net,Security Compliance Tool,HIGH,US
+"API rate limits are too restrictive for our enterprise integration needs. Need at least 10x current limits. We've been waiting for this feature for 6 months.",Jennifer Martinez,jennifer.martinez@techcorp.com,API Gateway,CRITICAL,US
+"Search functionality is too slow and returns irrelevant results. This issue is costing us $8000 per month.",William Garcia,william.garcia@localservices.com,Customer Portal,MEDIUM,LATAM
+"Missing advanced audit logging features that our enterprise security team requires. This is a blocker for our Q4 rollout.",Patricia Rodriguez,patricia.rodriguez@financehub.com,Security Compliance Tool,HIGH,EU
+"UI is not intuitive - new users struggle with basic navigation. Our team of 50 relies on this functionality.",James Davis,james.davis@growthventures.co,Customer Portal,LOW,US
+"Data residency options for EU customers are not clear in current implementation. Multiple customers have reported this same problem.",Maria Hernandez,maria.hernandez@retailchain.com,Data Pipeline Manager,CRITICAL,EU
+"We require dedicated instance deployment options for our Fortune 500 clients with strict data isolation. This is affecting 300 users daily.",Christopher Miller,christopher.miller@healthsystem.com,Enterprise CRM Suite,CRITICAL,US
+"Dark mode implementation has contrast issues making text unreadable. This issue is costing us $3000 per month.",Nancy Lopez,nancy.lopez@innovationlabs.tech,Analytics Dashboard Pro,LOW,APAC
+"HIPAA compliance features are missing critical audit trail requirements. This is a blocker for our Q1 rollout.",Daniel Gonzalez,daniel.gonzalez@mfggiant.com,Security Compliance Tool,CRITICAL,US
+"Bulk import/export capabilities are inadequate for migrating our 2M+ records. We've been waiting for this feature for 10 months.",Michelle Wilson,michelle.wilson@techcorp.com,Data Pipeline Manager,HIGH,EU
+"Keyboard shortcuts are inconsistent across different modules. Our team of 15 relies on this functionality.",Anthony Moore,anthony.moore@startup.io,Workflow Automation,LOW,US
+"End-to-end encryption for data at rest is not properly documented. Multiple customers have reported this same problem.",Sandra Jackson,sandra.jackson@digitalagency.net,Security Compliance Tool,HIGH,EU
+"White-labeling options are crucial for our reseller partnership program. This is affecting 180 users daily.",Mark Thomas,mark.thomas@financehub.com,Customer Portal,HIGH,APAC
+"Export to PDF feature generates corrupted files for reports over 50 pages. This issue is costing us $5000 per month.",Betty Martin,betty.martin@localservices.com,Analytics Dashboard Pro,MEDIUM,LATAM
+"PII detection and masking capabilities are needed for compliance. This is a blocker for our Q3 rollout.",Kevin Thompson,kevin.thompson@retailchain.com,Security Compliance Tool,CRITICAL,EU
+"Real-time notifications are delayed by 30+ seconds. Our team of 35 relies on this functionality.",Laura White,laura.white@growthventures.co,Integration Hub,MEDIUM,US
+"Need support for custom SLAs and priority support channels for our enterprise tier. We've been waiting for this feature for 4 months.",Brian Harris,brian.harris@healthsystem.com,Enterprise CRM Suite,HIGH,US
+"Cookie consent management is not compliant with latest EU regulations. Multiple customers have reported this same problem.",Dorothy Clark,dorothy.clark@mfggiant.com,Customer Portal,CRITICAL,EU
+"Memory leaks in the dashboard cause browser tabs to crash after extended use. This issue is costing us $10000 per month.",Jason Lewis,jason.lewis@innovationlabs.tech,Analytics Dashboard Pro,HIGH,APAC
+"Advanced data retention policies with automated purging for GDPR compliance in enterprise. This is affecting 250 users daily.",Amy Robinson,amy.robinson@techcorp.com,Data Pipeline Manager,HIGH,EU
+"Batch processing jobs timeout after 100k records. Our team of 20 relies on this functionality.",Ryan Walker,ryan.walker@startup.io,Data Pipeline Manager,MEDIUM,US
+"Missing CCPA compliance features for California users. This is a blocker for our Q2 rollout.",Donna Hall,donna.hall@digitalagency.net,Security Compliance Tool,HIGH,US
+"Security headers are improperly configured failing penetration tests. Multiple customers have reported this same problem.",Gary Allen,gary.allen@financehub.com,API Gateway,CRITICAL,US
+"Two-factor authentication should be mandatory for admin accounts. This is affecting 100 users daily.",Carol Young,carol.young@localservices.com,Security Compliance Tool,HIGH,LATAM
+"The integration with Salesforce keeps timing out when syncing large datasets. We need this fixed ASAP as it's blocking our sales team.",Peter Kim,peter.kim@techcorp.com,Integration Hub,CRITICAL,US
+"Love the new AI features but they need better documentation. Hard to figure out how to use them effectively.",Alice Wang,alice.wang@startup.io,AI Assistant Platform,LOW,APAC
+"Performance degradation when multiple users access the same dashboard simultaneously. Affecting our daily standup meetings.",Tom Baker,tom.baker@retailchain.com,Analytics Dashboard Pro,MEDIUM,EU
+"The mobile app doesn't support offline mode which is critical for our field sales team. This is costing us deals.",Susan Lee,susan.lee@financehub.com,Mobile SDK,HIGH,US
+"Excellent platform overall but missing webhook support for real-time integrations. Would greatly improve our workflow.",Richard Park,richard.park@digitalagency.net,API Gateway,MEDIUM,APAC
+"Data export takes hours for large datasets. Need incremental export capabilities for better performance.",Linda Scott,linda.scott@healthsystem.com,Data Pipeline Manager,MEDIUM,US
+"The user permission system is too granular and confusing for our admins to manage effectively.",George Turner,george.turner@mfggiant.com,Enterprise CRM Suite,LOW,EU
+"SAML configuration is overly complex and poorly documented. Took us weeks to set up properly.",Karen Phillips,karen.phillips@growthventures.co,Security Compliance Tool,MEDIUM,US
+"API documentation is outdated and examples don't work with the latest version. Very frustrating for developers.",Paul Campbell,paul.campbell@innovationlabs.tech,API Gateway,HIGH,LATAM
+"Need ability to customize email templates for different customer segments. Current templates are too generic.",Helen Parker,helen.parker@localservices.com,Customer Portal,LOW,US
+"The reporting module crashes when generating reports with more than 10000 rows. Major issue for our quarterly reviews.",Frank Evans,frank.evans@techcorp.com,Analytics Dashboard Pro,HIGH,EU
+"Single sign-on integration with Azure AD is buggy and logs users out randomly throughout the day.",Barbara Edwards,barbara.edwards@financehub.com,Enterprise CRM Suite,CRITICAL,US
+"Fantastic customer support team! They helped us resolve our integration issues within hours.",Joseph Collins,joseph.collins@startup.io,Integration Hub,LOW,APAC
+"The workflow automation rules engine is too limited. Need support for complex conditional logic.",Margaret Stewart,margaret.stewart@retailchain.com,Workflow Automation,MEDIUM,EU
+"File upload size limit of 10MB is too restrictive for our use case. Need at least 100MB support.",Charles Sanchez,charles.sanchez@healthsystem.com,Data Pipeline Manager,MEDIUM,US
+"Love the new dashboard design but it's not responsive on tablets. Makes it hard to use in meetings.",Elizabeth Morris,elizabeth.morris@digitalagency.net,Analytics Dashboard Pro,LOW,LATAM
+"API versioning strategy is unclear. Breaking changes were introduced without proper deprecation notices.",John Rogers,john.rogers@mfggiant.com,API Gateway,HIGH,US
+"The search feature doesn't support fuzzy matching which makes finding records difficult.",Mary Reed,mary.reed@growthventures.co,Customer Portal,MEDIUM,EU
+"Audit logs don't capture all user actions. Missing critical events for compliance requirements.",Robert Cook,robert.cook@innovationlabs.tech,Security Compliance Tool,CRITICAL,US
+"Performance is excellent after the recent updates. Page load times improved by 50%!",Patricia Morgan,patricia.morgan@localservices.com,Analytics Dashboard Pro,LOW,APAC
+"Need support for custom fields in the feedback form. Current fields don't match our business needs.",James Bell,james.bell@techcorp.com,Customer Portal,MEDIUM,US
+"The CSV import feature doesn't handle special characters properly. Data gets corrupted during import.",Jennifer Murphy,jennifer.murphy@financehub.com,Data Pipeline Manager,HIGH,EU
+"Scheduled reports don't respect timezone settings. Reports arrive at wrong times for our global team.",William Bailey,william.bailey@startup.io,Analytics Dashboard Pro,MEDIUM,APAC
+"Love how easy it is to set up integrations! Got everything connected in under an hour.",Lisa Rivera,lisa.rivera@retailchain.com,Integration Hub,LOW,US
+"The API throttling is too aggressive. Getting rate limited even with normal usage patterns.",David Cooper,david.cooper@healthsystem.com,API Gateway,HIGH,US
+"Missing support for custom domains. We need to white-label the platform for our clients.",Emma Richardson,emma.richardson@digitalagency.net,Customer Portal,MEDIUM,EU
+"Database backup and restore process is not well documented. Almost lost data during migration.",Michael Cox,michael.cox@mfggiant.com,Data Pipeline Manager,CRITICAL,US
+"The new AI categorization feature is amazing! Saves us hours of manual work every week.",Sarah Howard,sarah.howard@growthventures.co,AI Assistant Platform,LOW,LATAM
+"Need better error messages. Current errors are too technical for non-developer users.",Nancy Ward,nancy.ward@innovationlabs.tech,Customer Portal,LOW,US
+"Integration with Slack notifications is broken. Haven't received alerts for the past week.",Daniel Torres,daniel.torres@localservices.com,Integration Hub,HIGH,APAC
+"The platform doesn't support IPv6 which is required for our infrastructure.",Michelle Peterson,michelle.peterson@techcorp.com,API Gateway,MEDIUM,EU
+"Excellent performance improvements in the latest release. Dashboard loads instantly now!",Anthony Gray,anthony.gray@financehub.com,Analytics Dashboard Pro,LOW,US
+"Need ability to schedule maintenance windows. Current approach causes unexpected downtime.",Sandra Ramirez,sandra.ramirez@startup.io,Enterprise CRM Suite,MEDIUM,US
+"The password reset flow is confusing for users. Getting many support tickets about this.",Mark James,mark.james@retailchain.com,Customer Portal,LOW,LATAM
+"Data retention policies are not flexible enough. Need different settings per data type.",Betty Watson,betty.watson@healthsystem.com,Data Pipeline Manager,MEDIUM,EU
+"Missing GraphQL API support. REST API requires too many calls for complex queries.",Kevin Brooks,kevin.brooks@digitalagency.net,API Gateway,MEDIUM,APAC
+"The mobile app battery consumption is too high. Drains phone battery in 2-3 hours.",Laura Kelly,laura.kelly@mfggiant.com,Mobile SDK,MEDIUM,US
+"Webhooks don't retry on failure. Missing events when our endpoint is temporarily down.",Brian Sanders,brian.sanders@growthventures.co,Integration Hub,HIGH,US
+"Love the new analytics features! The insights have helped us improve our customer service.",Dorothy Price,dorothy.price@innovationlabs.tech,Analytics Dashboard Pro,LOW,EU
+"Need support for multi-factor authentication beyond SMS. Hardware tokens would be ideal.",Jason Bennett,jason.bennett@localservices.com,Security Compliance Tool,HIGH,US
+"The data import wizard is not intuitive. Took multiple attempts to import our data correctly.",Amy Wood,amy.wood@techcorp.com,Data Pipeline Manager,MEDIUM,LATAM
+"API response times are inconsistent. Sometimes fast sometimes slow with same queries.",Ryan Barnes,ryan.barnes@financehub.com,API Gateway,MEDIUM,US
+"Missing support for custom branding in email notifications. All emails look generic.",Donna Ross,donna.ross@startup.io,Customer Portal,LOW,APAC
+"The platform handles high load beautifully. No issues even during peak traffic.",Gary Henderson,gary.henderson@retailchain.com,Enterprise CRM Suite,LOW,EU
+"Need better monitoring and alerting capabilities. Current system misses critical issues.",Carol Coleman,carol.coleman@healthsystem.com,Analytics Dashboard Pro,HIGH,US
+"CSV export doesn't include all fields. Missing important metadata in exports.",Peter Jenkins,peter.jenkins@digitalagency.net,Data Pipeline Manager,MEDIUM,US
+"The AI suggestions are incredibly accurate! Reduced our processing time by 70%.",Alice Perry,alice.perry@mfggiant.com,AI Assistant Platform,LOW,LATAM
+"Need support for custom workflows. Current workflow engine is too rigid.",Tom Powell,tom.powell@growthventures.co,Workflow Automation,MEDIUM,EU
+"Login session timeout is too short. Users complain about having to log in multiple times per day.",Susan Long,susan.long@innovationlabs.tech,Customer Portal,LOW,US
+"The API doesn't support pagination properly. Getting timeout errors with large result sets.",Richard Patterson,richard.patterson@localservices.com,API Gateway,HIGH,APAC
+"Excellent documentation and examples! Made integration straightforward and quick.",Linda Hughes,linda.hughes@techcorp.com,Integration Hub,LOW,US
+"Need ability to archive old data. Database is growing too large with historical records.",George Flores,george.flores@financehub.com,Data Pipeline Manager,MEDIUM,EU
+"The search filters don't work correctly with date ranges. Getting incorrect results.",Karen Washington,karen.washington@startup.io,Customer Portal,MEDIUM,US
+"Platform stability has been excellent. Zero downtime in the last 6 months!",Paul Butler,paul.butler@retailchain.com,Enterprise CRM Suite,LOW,LATAM
+"Missing support for custom SSL certificates. Need this for our security requirements.",Helen Simmons,helen.simmons@healthsystem.com,Security Compliance Tool,HIGH,US
+"The bulk update feature is too slow. Takes hours to update thousands of records.",Frank Foster,frank.foster@digitalagency.net,Data Pipeline Manager,MEDIUM,APAC
+"AI categorization sometimes misclassifies feedback. Need ability to correct and retrain.",Barbara Gonzales,barbara.gonzales@mfggiant.com,AI Assistant Platform,MEDIUM,EU
+"Need support for IP whitelisting. Our security policy requires restricted access.",Joseph Bryant,joseph.bryant@growthventures.co,Security Compliance Tool,HIGH,US
+"The platform is intuitive and easy to use. New team members get up to speed quickly.",Margaret Alexander,margaret.alexander@innovationlabs.tech,Customer Portal,LOW,US
+"API documentation needs more real-world examples. Current examples are too basic.",Charles Russell,charles.russell@localservices.com,API Gateway,LOW,LATAM
+"Data visualization options are limited. Need more chart types for better insights.",Elizabeth Griffin,elizabeth.griffin@techcorp.com,Analytics Dashboard Pro,MEDIUM,EU
+"The email notification system is unreliable. Some users receive duplicates others receive none.",John Diaz,john.diaz@financehub.com,Integration Hub,HIGH,US
+"Fantastic performance after recent optimization! Response times improved dramatically.",Mary Hayes,mary.hayes@startup.io,Enterprise CRM Suite,LOW,APAC
+"Need support for custom data validation rules. Current validation is too generic.",Robert Myers,robert.myers@retailchain.com,Data Pipeline Manager,MEDIUM,US
+"The platform doesn't handle special characters in names correctly. Causing display issues.",Patricia Ford,patricia.ford@healthsystem.com,Customer Portal,LOW,EU
+"Missing real-time collaboration features. Multiple users can't work on same data simultaneously.",James Hamilton,james.hamilton@digitalagency.net,Workflow Automation,MEDIUM,US
+"The backup system failed during our disaster recovery test. Critical issue for business continuity.",Jennifer Graham,jennifer.graham@mfggiant.com,Data Pipeline Manager,CRITICAL,LATAM

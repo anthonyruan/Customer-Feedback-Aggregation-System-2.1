@@ -53,9 +53,33 @@ Feedback is automatically categorized into three strategic business areas:
 - `src/lib/db.ts` - Prisma client configuration
 - `prisma/` - Database schema and migrations
 
-### AI Analysis
-The system supports both single and batch feedback analysis with rate limiting and error handling. Analysis includes category classification, sentiment analysis, urgency scoring, and confidence levels.
+### AI Analysis Flow
+The system supports both single and batch feedback analysis with rate limiting and error handling:
+- **Single Analysis**: `analyzeeFeedback()` processes individual feedback using structured output with Zod schema validation
+- **Batch Analysis**: `analyzeBatchFeedback()` processes in chunks of 5 with 1-second delays between batches to respect rate limits
+- **Fallback Strategy**: Failed analyses receive placeholder results to maintain data consistency
+- **Model Selection**: Automatically chooses OpenAI GPT-4o-mini or Anthropic Claude Haiku based on available API keys
+
+### Opportunity Scoring Algorithm
+Feedback receives a calculated opportunity score (1-10) based on:
+- Severity level (CRITICAL=5, HIGH=4, MEDIUM=3, LOW=2)
+- Region weight (US=3, EU=2, APAC=2, LATAM=1) 
+- AI urgency score (1-10)
+- Weighted calculation with severity=40%, urgency=40%, region=20%
+
+### API Design Patterns
+All API routes follow consistent patterns:
+- Use Zod for request validation
+- Return standardized error responses with HTTP status codes
+- Handle database operations with Prisma transactions where needed
+- Implement proper error boundaries and logging
+
+### State Management Architecture
+- **Zustand Store**: Global state for feedback data, filters, and UI state
+- **TanStack Query**: Server state management with caching and background updates
+- **Optimistic Updates**: UI updates immediately while syncing with server
+- **Filter State**: Persisted in store for consistent filtering across components
 
 ### Environment Variables Required
 - `DATABASE_URL` - PostgreSQL connection string
-- `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` - AI service API key
+- `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` - AI service API key (one required)

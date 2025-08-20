@@ -8,13 +8,11 @@ import { STRATEGIC_CATEGORIES, SEVERITY_LEVELS, REGIONS, SENTIMENT_TYPES } from 
 interface FeedbackFiltersProps {
   filters: FilterType
   onFiltersChange: (filters: FilterType) => void
-  onSearch: (query: string) => void
   products: string[]
 }
 
-export default function FeedbackFilters({ filters, onFiltersChange, onSearch, products }: FeedbackFiltersProps) {
-  const [isOpen, setIsOpen] = useState(false)
-  const [searchQuery, setSearchQuery] = useState('')
+export default function FeedbackFilters({ filters, onFiltersChange, products }: FeedbackFiltersProps) {
+  const [isOpen, setIsOpen] = useState(true) // Default to open for better visibility
 
   const handleFilterChange = (key: keyof FilterType, value: any) => {
     onFiltersChange({
@@ -34,8 +32,6 @@ export default function FeedbackFilters({ filters, onFiltersChange, onSearch, pr
 
   const clearFilters = () => {
     onFiltersChange({})
-    setSearchQuery('')
-    onSearch('')
   }
 
   const activeFilterCount = Object.values(filters).reduce((count, value) => {
@@ -44,28 +40,8 @@ export default function FeedbackFilters({ filters, onFiltersChange, onSearch, pr
     return count
   }, 0)
 
-  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const query = e.target.value
-    setSearchQuery(query)
-    onSearch(query)
-  }
-
   return (
     <div className="bg-white rounded-lg shadow-sm border">
-      {/* Search Bar */}
-      <div className="p-4 border-b">
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
-          <input
-            type="text"
-            placeholder="Search feedback content..."
-            value={searchQuery}
-            onChange={handleSearchChange}
-            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-          />
-        </div>
-      </div>
-
       {/* Filter Toggle */}
       <div className="p-4 border-b">
         <button
