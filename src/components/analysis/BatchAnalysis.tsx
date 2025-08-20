@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Brain, Loader2, CheckCircle, AlertCircle } from 'lucide-react'
 
 interface BatchAnalysisProps {
@@ -17,9 +17,22 @@ export default function BatchAnalysis({ feedbackIds, onComplete, isOpen, onClose
   const [failed, setFailed] = useState(0)
   const [result, setResult] = useState<any>(null)
 
+  // Reset state when modal opens
+  useEffect(() => {
+    if (isOpen) {
+      setAnalyzing(false)
+      setProgress(0)
+      setCompleted(0)
+      setFailed(0)
+      setResult(null)
+    }
+  }, [isOpen])
+
   const startAnalysis = async () => {
     if (feedbackIds.length === 0) {
-      alert('No feedback selected for analysis')
+      setResult({
+        error: 'No feedback selected for analysis. Please select some feedback items first.'
+      })
       return
     }
 
@@ -64,9 +77,10 @@ export default function BatchAnalysis({ feedbackIds, onComplete, isOpen, onClose
       setCompleted(data.processed || 0)
       setFailed(feedbackIds.length - (data.processed || 0))
       
-      // Wait a moment then call onComplete
+      // Wait a moment then call onComplete and close modal
       setTimeout(() => {
         onComplete()
+        onClose()
       }, 2000)
 
     } catch (error) {
@@ -155,7 +169,10 @@ export default function BatchAnalysis({ feedbackIds, onComplete, isOpen, onClose
                 </p>
               </div>
               <button
-                onClick={onClose}
+                onClick={() => {
+                  onComplete()
+                  onClose()
+                }}
                 className="w-full bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 transition-colors"
               >
                 View Results
